@@ -42,6 +42,7 @@ export default function App() {
   const [filtroEstado, setFiltroEstado] = useState("todos");
   const [busquedaDestinatario, setBusquedaDestinatario] = useState("");
   const [filtroCuenta, setFiltroCuenta] = useState("todas");
+  const [filtroCategoria, setFiltroCategoria] = useState("todas");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [tipoNuevo, setTipoNuevo] = useState<"gasto" | "ingreso" | "inversion" | "transferencia">("gasto");
@@ -132,8 +133,11 @@ export default function App() {
       const origen = m.tipo === "ingreso" ? m.cuenta_destino_id : m.cuenta_origen_id;
       if (m.tipo === "transferencia" ? !!m.cuenta_origen_id && !!m.cuenta_destino_id : !!origen) return false;
     } else if (filtroCuenta !== "todas" && m.cuenta_origen_id !== filtroCuenta && m.cuenta_destino_id !== filtroCuenta) return false;
+    if (filtroCategoria === "sin_categoria") {
+      if (m.categoria_id !== null) return false;
+    } else if (filtroCategoria !== "todas" && m.categoria_id !== filtroCategoria) return false;
     return filtroEstado === "todos" || m.estado === filtroEstado;
-  } ), [movimientos, periodo, mes, dia, desde, hasta, filtroEstado, busquedaDestinatario, filtroCuenta]);
+  } ), [movimientos, periodo, mes, dia, desde, hasta, filtroEstado, busquedaDestinatario, filtroCuenta, filtroCategoria]);
 
 
   async function login(e: React.FormEvent) {
@@ -348,6 +352,7 @@ export default function App() {
             setFiltroEstado(pendientes ? "pendiente_revision" : "todos");
             setBusquedaDestinatario("");
             setFiltroCuenta("todas");
+            setFiltroCategoria("todas");
             if (pendientes) setPeriodo("todo");
           }}
         />}
@@ -364,6 +369,7 @@ export default function App() {
             filtroEstado={filtroEstado}
             busquedaDestinatario={busquedaDestinatario}
             filtroCuenta={filtroCuenta}
+            filtroCategoria={filtroCategoria}
             busy={busy}
             onPeriodo={setPeriodo}
             onMes={setMes}
@@ -373,6 +379,7 @@ export default function App() {
             onEstado={setFiltroEstado}
             onBusqueda={setBusquedaDestinatario}
             onCuenta={setFiltroCuenta}
+            onCategoria={setFiltroCategoria}
             onLimpiar={() => {
               setPeriodo("mes");
               setMes(mesHoy());
@@ -382,6 +389,7 @@ export default function App() {
               setFiltroEstado("todos");
               setBusquedaDestinatario("");
               setFiltroCuenta("todas");
+              setFiltroCategoria("todas");
             }}
             onEditar={setEditando}
             onCambiarEstado={(id, estado) => void actualizarEstado(id, estado)}

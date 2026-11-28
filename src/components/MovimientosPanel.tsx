@@ -40,6 +40,7 @@ type Props = {
   filtroEstado: string;
   busquedaDestinatario: string;
   filtroCuenta: string;
+  filtroCategoria: string;
   busy: boolean;
   onPeriodo: (v: string) => void;
   onMes: (v: string) => void;
@@ -49,6 +50,7 @@ type Props = {
   onEstado: (v: string) => void;
   onBusqueda: (v: string) => void;
   onCuenta: (v: string) => void;
+  onCategoria: (v: string) => void;
   onLimpiar: () => void;
   onEditar: (movimiento: Movimiento) => void;
   onCambiarEstado: (id: string, estado: "confirmado" | "descartado") => void;
@@ -119,6 +121,7 @@ export default function MovimientosPanel({
   filtroEstado,
   busquedaDestinatario,
   filtroCuenta,
+  filtroCategoria,
   busy,
   onPeriodo,
   onMes,
@@ -128,6 +131,7 @@ export default function MovimientosPanel({
   onEstado,
   onBusqueda,
   onCuenta,
+  onCategoria,
   onLimpiar,
   onEditar,
   onCambiarEstado,
@@ -139,7 +143,8 @@ export default function MovimientosPanel({
     mes !== new Date().toLocaleDateString("en-CA").slice(0, 7) ||
     filtroEstado !== "todos" ||
     busquedaDestinatario.trim() !== "" ||
-    filtroCuenta !== "todas";
+    filtroCuenta !== "todas" ||
+    filtroCategoria !== "todas";
 
   return (
     <div className="mv-screen">
@@ -224,6 +229,25 @@ export default function MovimientosPanel({
               <ChevronDown className="mv-chevron" size={16} aria-hidden="true"/>
             </span>
           </label>
+          <label className="mv-field">
+            <span>Categoría</span>
+            <span className="mv-control mv-select">
+              <Tag size={17} aria-hidden="true" />
+              <select value={filtroCategoria} onChange={e => onCategoria(e.target.value)}>
+                <option value="todas">Todas las categorías</option>
+                <option value="sin_categoria">Sin categoría</option>
+                {(["gasto", "ingreso"] as const).map(tipo => {
+                  const opciones = categorias.filter(c => c.tipo === tipo);
+                  return opciones.length > 0 && (
+                    <optgroup key={tipo} label={tipo === "gasto" ? "Gastos" : "Ingresos"}>
+                      {opciones.map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+                    </optgroup>
+                  );
+                })}
+              </select>
+              <ChevronDown className="mv-chevron" size={16} aria-hidden="true" />
+            </span>
+          </label>
           <label className="mv-field mv-recipient-filter">
             <span>Buscar destinatario</span>
             <span className="mv-control mv-search">
@@ -256,7 +280,7 @@ export default function MovimientosPanel({
           <div className="mv-empty">
             <Search size={32} aria-hidden="true" />
             <strong>No hay movimientos para estos filtros</strong>
-            <p>Probá otro período, estado o destinatario.</p>
+            <p>Probá otro período, estado, billetera, categoría o destinatario.</p>
             <button className="mv-action" type="button" onClick={onLimpiar}>Restablecer filtros</button>
           </div>
         ) : (

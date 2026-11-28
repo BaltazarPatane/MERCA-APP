@@ -44,7 +44,7 @@ La solución aprovecha servicios con opciones gratuitas, evita depender de Whats
 | **Validación y duplicados** | Comprobación de datos, referencias de operación y huellas de texto para evitar altas repetidas. |
 | **Revisión excepcional** | Operaciones con datos insuficientes o formatos no confiables requieren intervención desde la web. |
 | **Inicio** | Dinero total disponible y desglose por billetera, además de gastos, ingresos, inversiones y balance del período; gráficos y últimos movimientos. |
-| **Movimientos** | Historial de gastos, ingresos y transferencias internas, con filtro por billetera, destinatario, estado y período, más edición y revisión. |
+| **Movimientos** | Historial de gastos, ingresos y transferencias internas, con filtro por billetera, categoría, destinatario, estado y período, más edición y revisión. |
 | **Inversiones** | Pantalla propia con filtros por período, categoría, billetera y estado, búsqueda de instrumentos y capital aportado. |
 | **Nuevo movimiento** | Carga manual de **ingresos, gastos, inversiones y transferencias**; billetera de origen/destino y categoría según corresponda. |
 | **Ajustes** | Administración de categorías y billeteras, saldos de apertura, activación/desactivación y exportación CSV con cuentas. |
@@ -135,7 +135,7 @@ Las transferencias entre cuentas propias no se cuentan como ingresos o gastos de
 
 El historial de **gastos e ingresos** presenta cada operación con **categoría, destinatario, fecha, origen, cuenta asociada cuando existe, estado e importe**. Las inversiones tienen una pestaña e historial independientes. Incluye:
 
-- Filtros combinables por período y estado.
+- Filtros combinables por período, estado, billetera y categoría; incluye «Sin categoría» y categorías desactivadas para consultar movimientos históricos.
 - Búsqueda por nombre, alias, CBU o CVU del destinatario.
 - Edición de monto, fecha, hora, tipo, categoría, descripción, destinatario y estado.
 - Confirmación o descarte de movimientos pendientes.
